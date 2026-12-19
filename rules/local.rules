@@ -1,0 +1,14 @@
+ Regles personnalisees Suricata - Projet Federe L3
+ Auteur : Etudiant Reseaux & Systemes
+
+ 1. Detection de requetes ICMP (Ping)
+alert icmp any any -> $HOME_NET any (msg:"ALERTE : Ping ICMP detecte"; sid:1000001; rev:1;)
+
+ 2. Detection de scan de ports TCP SYN (Nmap)
+alert tcp any any -> $HOME_NET any (msg:"ALERTE : Scan de ports TCP SYN (Nmap)"; flags:S; threshold:type both, track by_src, count 10, seconds 5; sid:1000002; rev:1;)
+
+ 3. Detection de tentative de force brute SSH (Hydra)
+alert tcp any any -> $HOME_NET 22 (msg:"ALERTE : Tentative de force brute SSH"; flags:S; threshold:type both, track by_src, count 5, seconds 10; sid:1000003; rev:1;)
+
+ 4. Detection de scan d'application Web HTTP (Nikto / curl)
+alert tcp any any -> $HOME_NET 80 (msg:"ALERTE : Tentative de scan ou injection Web HTTP"; content:"User-Agent|3a|"; nocase; pcre:"/(sqlmap|nikto|curl|nmap)/i"; sid:1000004; rev:1;)
